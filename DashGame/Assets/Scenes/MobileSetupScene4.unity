@@ -65611,6 +65611,7 @@ MonoBehaviour:
   cameraPivot: {fileID: 1258769886}
   doorwayLights: {fileID: 536367237}
   cameraLerpT: 0.25
+  rooms: []
 --- !u!1 &78860729
 GameObject:
   m_ObjectHideFlags: 0
@@ -308089,6 +308090,7 @@ MonoBehaviour:
   playerMove: {fileID: 304978020}
   playerStats: {fileID: 304978024}
   playerIsDead: 0
+  bossHp: 1000
   level: 0
   health: 1
   maxHealth: 1

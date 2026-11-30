@@ -16,6 +16,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] public PlayerMove playerMove;
     [SerializeField] public PlayerStats playerStats;
     [SerializeField] public bool playerIsDead=false;
+    [SerializeField] public float bossHp;
 
     [Header("Level Stats")]
     [SerializeField] public float level;
@@ -91,6 +92,8 @@ public class LevelManager : MonoBehaviour
         //also set from base hero stats...
         staminaRegenRate = heroStats.heroStaminaRegenRate;
         staminaRegenTime=heroStats.heroStaminaRegenSpeed;
+
+        //also boss HP from this TODO
     }
 
     void SetHeroStats() //direcly from scriptable

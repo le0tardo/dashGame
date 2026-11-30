@@ -42,7 +42,7 @@ public class BossDoorBehaviour : MonoBehaviour, IHittable, IEnemy
     {
         player = LevelManager.inst.playerMove.transform;
         source=GetComponent<AudioSource>();
-        currentHealth = health;
+        currentHealth = LevelManager.inst.bossHp;
         bossHealthObject.SetActive(true);
         UpdateUI();
 

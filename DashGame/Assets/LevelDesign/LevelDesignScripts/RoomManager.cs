@@ -18,9 +18,33 @@ public class RoomManager : MonoBehaviour
     [SerializeField] float cameraLerpT = 0.25f;
     Coroutine activePan;
 
+    [SerializeField] List<Transform> rooms;
+
     private void Awake()
     {
         inst = this;
+    }
+
+    private void Start()
+    {
+        //populate rooms with all active objects tagged with "Room" here
+        // Ensure the list is initialized and clear any stale Inspector entries
+        if (rooms == null)
+        {
+            rooms = new List<Transform>();
+        }
+        else
+        {
+            rooms.Clear();
+        }
+
+        // Finds all ACTIVE GameObjects in the scene tagged "Room"
+        GameObject[] roomObjects = GameObject.FindGameObjectsWithTag("Room");
+
+        for (int i = 0; i < roomObjects.Length; i++)
+        {
+            rooms.Add(roomObjects[i].transform);
+        }
     }
     public void ChangeRoom(Transform newRoom)
     {
@@ -45,6 +69,7 @@ public class RoomManager : MonoBehaviour
 
         OnRoomChanged?.Invoke(); //this triggers listeners? like petcombat 
 
+        DisableFarawayRooms();
     }
 
     public void AddRoomToList(Transform room)
@@ -80,5 +105,26 @@ public class RoomManager : MonoBehaviour
 
         activePan = null;
 
+    }
+
+    void DisableFarawayRooms()
+    {
+        foreach (var room in rooms)
+        {
+            if (room == currentRoom) continue;
+
+            float distanceToCurrentRoom = Vector3.Distance(currentRoom.position, room.position);
+            float threshold = 50f;
+
+            if(distanceToCurrentRoom > threshold)
+            {
+                if(room.gameObject.activeInHierarchy) room.gameObject.SetActive(false);
+            }
+            else
+            {
+                if (!room.gameObject.activeInHierarchy) room.gameObject.SetActive(true);
+            }
+            
+        }
     }
 }
