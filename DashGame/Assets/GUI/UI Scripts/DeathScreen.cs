@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 public class DeathScreen : MonoBehaviour
 {
     [SerializeField] GameObject otherScreen;
+    [SerializeField] BossDoorBehaviour bossDoorBehaviour;
 
     private void OnEnable()
     {
@@ -22,6 +23,14 @@ public class DeathScreen : MonoBehaviour
     public void GoToLobby()
     {
         LevelManager.inst.sessionData.gold += Mathf.RoundToInt(LevelManager.inst.gold);
+
+        if (bossDoorBehaviour != null)
+        {
+            LevelManager.inst.sessionData.remainingBossHealth = bossDoorBehaviour.currentHealth;
+        }
+
+        LevelManager.inst.ResetTime();
+
         SceneManager.LoadSceneAsync(0);
     }
 }

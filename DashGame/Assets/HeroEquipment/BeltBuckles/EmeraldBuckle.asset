@@ -17,11 +17,11 @@ MonoBehaviour:
   equipmentIcon: {fileID: 21300000, guid: 1f569d048f45bbb41bae9bf0767f0dbb, type: 3}
   equipmentPrefab: {fileID: 2781707862689859840, guid: 279bb63756d30a14db53a4d0b25bf226, type: 3}
   healthBonus: 0
-  staminaBonus: 10
+  staminaBonus: 25
   staminaRegenBonus: 0
-  impactDamageBonus: 10
+  impactDamageBonus: 0
   weaponDamageBonus: 0
   defenceBonus: 0
   maxSpeedBonus: 0
   bounceBonus: 0
-  frictionBonus: 0
+  glideBonus: 0

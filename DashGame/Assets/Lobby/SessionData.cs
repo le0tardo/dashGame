@@ -29,5 +29,6 @@ public class SessionData : ScriptableObject
     public HeroRelicObject relic3;
     */
 
+    public float remainingBossHealth;
 
 }

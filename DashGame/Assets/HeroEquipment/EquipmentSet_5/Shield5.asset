@@ -16,12 +16,12 @@ MonoBehaviour:
   equipmentSlot: 2
   equipmentIcon: {fileID: 21300000, guid: bfa3ff25bc373024a8273f98ccd7429e, type: 3}
   equipmentPrefab: {fileID: 1844145210464316433, guid: 665e335eee69602408920cc131091f06, type: 3}
-  healthBonus: 10
+  healthBonus: 5
   staminaBonus: 0
   staminaRegenBonus: 0
-  impactDamageBonus: 5
+  impactDamageBonus: 0
   weaponDamageBonus: 0
   defenceBonus: 5
   maxSpeedBonus: 0
   bounceBonus: 0
-  frictionBonus: 0
+  glideBonus: 0

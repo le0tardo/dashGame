@@ -21,7 +21,7 @@ public class BossDoorBehaviour : MonoBehaviour, IHittable, IEnemy
     [Header("Boss Stats")]
     [SerializeField] string bossName;
     [SerializeField] public float health;
-    [SerializeField] float currentHealth;
+    [SerializeField] public float currentHealth;
     [SerializeField] float damage;
 
     [Header("Particles")]
@@ -42,7 +42,7 @@ public class BossDoorBehaviour : MonoBehaviour, IHittable, IEnemy
     {
         player = LevelManager.inst.playerMove.transform;
         source=GetComponent<AudioSource>();
-        currentHealth = LevelManager.inst.bossHp;
+        currentHealth = LevelManager.inst.sessionData.remainingBossHealth;
         bossHealthObject.SetActive(true);
         UpdateUI();
 
@@ -50,6 +50,8 @@ public class BossDoorBehaviour : MonoBehaviour, IHittable, IEnemy
         beamLight.intensity = 1f;
 
         Invoke(nameof(AttackLoop), 1f);
+
+        currentHealth = LevelManager.inst.sessionData.remainingBossHealth;
     }
 
     void AttackLoop()

@@ -11,6 +11,7 @@ public class HitFxManager : MonoBehaviour
     [SerializeField] ParticleSystem[] goldPickupXpFx;
     [SerializeField] ParticleSystem[] fireHitFx;
     [SerializeField] ParticleSystem[] dragonFireHitFx;
+    [SerializeField] ParticleSystem[] acornSpitHitFx;
     [SerializeField] ParticleSystem chestSpawnFX;
     [SerializeField] ParticleSystem[] hitSprite; 
 
@@ -146,6 +147,18 @@ public class HitFxManager : MonoBehaviour
                 dragonFireHitFx[i].gameObject.transform.position=pos;
                 //dragonFireHitFx[i].gameObject.transform.rotation = rot;
                 dragonFireHitFx[i].Play();
+                return;
+            }
+        }
+    }
+    public void AcornSpitHit(Vector3 pos, Quaternion rot)
+    {
+        for (int i = 0; i < acornSpitHitFx.Length; i++)
+        {
+            if (!acornSpitHitFx[i].isPlaying)
+            {
+                acornSpitHitFx[i].gameObject.transform.position = pos;
+                acornSpitHitFx[i].Play();
                 return;
             }
         }

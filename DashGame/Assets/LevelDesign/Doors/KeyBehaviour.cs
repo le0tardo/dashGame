@@ -27,6 +27,7 @@ public class KeyBehaviour : MonoBehaviour
 
     void Sleep()
     {
-        this.gameObject.SetActive(false);
+        //this.gameObject.SetActive(false);
+        Destroy(this.gameObject);
     }
 }

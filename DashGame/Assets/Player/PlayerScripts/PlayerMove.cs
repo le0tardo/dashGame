@@ -110,7 +110,7 @@ public class PlayerMove : MonoBehaviour
         float friction = baseDrag - glide;
         if(friction<1)friction = 1; //hard cap to avoid infinity glide
 
-        print("drag: " + baseDrag + ". Glide: " + glide + ". final friction = " + friction);
+        //print("drag: " + baseDrag + ". Glide: " + glide + ". final friction = " + friction);
 
         currentVelocity = Vector3.MoveTowards(currentVelocity, Vector3.zero, friction * Time.deltaTime);
 

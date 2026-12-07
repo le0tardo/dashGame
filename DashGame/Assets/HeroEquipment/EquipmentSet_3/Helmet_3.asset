@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5183d193ad2dd6249ba41cfdd3584878, type: 3}
   m_Name: Helmet_3
   m_EditorClassIdentifier: 
-  equipmentName: Horned Bucket
+  equipmentName: Horned Helmet
   equipmentSlot: 0
   equipmentIcon: {fileID: 21300000, guid: 9ff4286ddc2517643af5cc9c65d0f512, type: 3}
   equipmentPrefab: {fileID: 2394630361156142611, guid: 52ea303c653588b4988b2d1fd22c2a10, type: 3}
-  healthBonus: 5
+  healthBonus: 15
   staminaBonus: 0
   staminaRegenBonus: 0
-  impactDamageBonus: 10
+  impactDamageBonus: 8
   weaponDamageBonus: 0
-  defenceBonus: 5
+  defenceBonus: 10
   maxSpeedBonus: 0
   bounceBonus: 0
-  frictionBonus: 10
+  glideBonus: 0

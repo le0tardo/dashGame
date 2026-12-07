@@ -8,6 +8,7 @@ public class PetProjectile : MonoBehaviour
 
     [SerializeField] Vector3 targetPosition = Vector3.zero;
     [SerializeField] PetCombat pet; //either interface or this reference...
+    [SerializeField] PetObject petObject;
 
     [SerializeField] AudioClip fireballSpawn;
     [SerializeField] AudioClip fireballHit;
@@ -18,7 +19,8 @@ public class PetProjectile : MonoBehaviour
     {
         if(pet==null)pet=FindAnyObjectByType<PetCombat>();
 
-        targetPosition= new Vector3 (_targetPosition.x,transform.position.y,_targetPosition.z);
+
+        targetPosition = new Vector3(_targetPosition.x, transform.position.y, _targetPosition.z);
 
         Vector3 direction = (targetPosition - transform.position).normalized;
 
@@ -56,15 +58,28 @@ public class PetProjectile : MonoBehaviour
 
             if (pet.target != null)
             {
-                HitFxManager.inst.DragonFireHit(pet.target.position, transform.rotation);
+                switch (petObject.petType)
+                {
+                    case PetObject.PetType.FireDragon:
+                        HitFxManager.inst.DragonFireHit(targetPosition, transform.rotation);
+
+                        AudioManager.inst.PlayCustomSound(fireballHit, 0.5f);
+                        break;
+
+                    case PetObject.PetType.StoneSpitter:
+                        HitFxManager.inst.AcornSpitHit(targetPosition, transform.rotation);
+                        break;
+
+                    default:
+                        HitFxManager.inst.DragonFireHit(targetPosition, transform.rotation);
+                        break;
+                }
             }
             else
             {
-
-                HitFxManager.inst.DragonFireHit(targetPosition, transform.rotation);
+                //notning?
             }
 
-            AudioManager.inst.PlayCustomSound(fireballHit, 0.5f);
         }
 
         gameObject.SetActive(false);
